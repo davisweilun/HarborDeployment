@@ -1,0 +1,7 @@
+3f861bbc8b1391ddc81cc4356de9c69c5fc0febcf3857b3f81e147d43e839b00  docker/containerd.io_2.2.4-1~ubuntu.24.04~noble_amd64.deb
+abae3a610c4f7fe410d1cb938161e5b36f33ab4611bdf622b1db7f1cdac15e33  docker/docker-buildx-plugin_0.34.1-1~ubuntu.24.04~noble_amd64.deb
+3448df9814539fe24d2ee7a67b1f861e1f8ee022f564a2ec831ad01a2e5bd362  docker/docker-ce-cli_29.5.3-1~ubuntu.24.04~noble_amd64.deb
+a464fb783c924896511157a444801ad652c353ddb4126618b51e4200e279723c  docker/docker-ce-rootless-extras_29.5.3-1~ubuntu.24.04~noble_amd64.deb
+1d03de7c04c04016c04b062fca2fc1257bc16edc95d6dc32c7c66d6cf0b74bef  docker/docker-ce_29.5.3-1~ubuntu.24.04~noble_amd64.deb
+45ef136eeb23e2cfdef0e06592d3c2d8566172a5874169b35b446cf251080ecb  docker/docker-compose-plugin_5.1.4-1~ubuntu.24.04~noble_amd64.deb
+46b3bb5b45c8fe632ade6d85f90cdd84935ef3885ace564a6851e98e57e3928b  harbor/harbor-offline-installer-v2.14.4.tgz

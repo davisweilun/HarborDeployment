@@ -1,0 +1,14 @@
+# Secrets / local config
+config.env
+
+# Bring-your-own certs (never commit private keys)
+certs/*.pem
+
+# Vendored binaries are large. Ship them by force-adding if you want a fully
+# self-contained repo:  git add -f vendor/docker vendor/harbor
+# Otherwise re-run fetch-assets.sh on the target side of the air gap.
+vendor/docker/
+vendor/harbor/
+
+# Rendered/extracted artifacts (should never live in the repo)
+*.log
