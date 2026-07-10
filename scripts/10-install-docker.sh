@@ -5,7 +5,12 @@ set -euo pipefail
 load_manifest
 require_root
 
-DEB_DIR="${VENDOR_DIR}/docker"
+CODENAME="$(detect_codename)"
+[ -n "$CODENAME" ] || die "cannot determine Ubuntu codename from /etc/os-release"
+is_supported_codename "$CODENAME" \
+  || die "Ubuntu '${CODENAME}' not supported (have: ${SUPPORTED_CODENAMES})"
+DEB_DIR="${VENDOR_DIR}/docker/${CODENAME}"
+[ -d "$DEB_DIR" ] || die "vendored Docker packages for ${CODENAME} not found: ${DEB_DIR}"
 
 if command -v docker >/dev/null 2>&1 && docker compose version >/dev/null 2>&1; then
   ok "Docker + compose plugin already installed: $(docker --version)"

@@ -58,3 +58,25 @@ load_config() {
 require_root() {
   [ "$(id -u)" -eq 0 ] || die "this step must run as root (use sudo)."
 }
+
+# Detect the host's Ubuntu codename (e.g. jammy, noble) from /etc/os-release.
+detect_codename() {
+  local cn=""
+  if [ -r /etc/os-release ]; then
+    # shellcheck disable=SC1091
+    cn="$(. /etc/os-release; echo "${VERSION_CODENAME:-}")"
+  fi
+  echo "$cn"
+}
+
+# Echo the vendored Docker .deb list for a codename (from DOCKER_DEBS_<cn>).
+# Requires load_manifest to have been called.
+docker_debs_for() {
+  local var="DOCKER_DEBS_${1}"
+  printf '%s' "${!var:-}"
+}
+
+# True if $1 is in the manifest's SUPPORTED_CODENAMES list.
+is_supported_codename() {
+  case " ${SUPPORTED_CODENAMES:-} " in *" $1 "*) return 0;; *) return 1;; esac
+}

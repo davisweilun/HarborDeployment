@@ -12,19 +12,26 @@ log "Preflight checks"
 if [ -r /etc/os-release ]; then
   . /etc/os-release
   [ "${ID:-}" = "ubuntu" ] || warn "OS is '${ID:-unknown}', expected ubuntu"
-  [ "${VERSION_ID:-}" = "24.04" ] || warn "Ubuntu ${VERSION_ID:-?}, this repo is pinned for 24.04"
 else
   warn "/etc/os-release missing; cannot verify OS"
 fi
 arch="$(dpkg --print-architecture 2>/dev/null || uname -m)"
 [ "$arch" = "amd64" ] || warn "arch is '$arch'; vendored .debs are amd64"
 
+# --- Detect codename and select the matching Docker package set ---
+CODENAME="$(detect_codename)"
+[ -n "$CODENAME" ] || die "cannot determine Ubuntu codename (VERSION_CODENAME) from /etc/os-release"
+is_supported_codename "$CODENAME" \
+  || die "Ubuntu '${CODENAME}' not supported by this bundle (supported: ${SUPPORTED_CODENAMES}). Add it to manifest.env and re-run fetch-assets.sh."
+DEB_DIR="${VENDOR_DIR}/docker/${CODENAME}"
+ok "Host codename: ${CODENAME} (using ${DEB_DIR})"
+
 # --- Vendored assets present ---
-[ -d "${VENDOR_DIR}/docker" ] || die "vendor/docker missing — run fetch-assets.sh first"
+[ -d "$DEB_DIR" ] || die "vendor/docker/${CODENAME} missing — run fetch-assets.sh first"
 [ -f "${VENDOR_DIR}/harbor/${HARBOR_INSTALLER}" ] \
   || die "Harbor installer missing — run fetch-assets.sh first"
-deb_count=$(find "${VENDOR_DIR}/docker" -name '*.deb' | wc -l | tr -d ' ')
-[ "$deb_count" -ge 5 ] || die "expected >=5 Docker .debs in vendor/docker, found $deb_count"
+deb_count=$(find "$DEB_DIR" -name '*.deb' | wc -l | tr -d ' ')
+[ "$deb_count" -ge 5 ] || die "expected >=5 Docker .debs in ${DEB_DIR}, found $deb_count"
 
 # --- Checksum verification ---
 if [ -f "$SHA256SUMS" ]; then
